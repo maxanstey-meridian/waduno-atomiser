@@ -73,7 +73,7 @@ const framingClassifier =
       const { answers } = await client.alpha.decisions.create(
         {
           decisionsRequest: {
-            model: "typesafe/jev-1.13",
+            model: "typesafe/jev-1.16",
             state: { source: { title: source.title, text: source.text, context: source.context } },
             questions,
           },
@@ -149,7 +149,7 @@ const integrityClassifier =
         const { answers } = await client.alpha.decisions.create(
           {
             decisionsRequest: {
-              model: "typesafe/jev-1.13",
+              model: "typesafe/jev-1.16",
               state:
                 rule.key === "standalone"
                   ? {}

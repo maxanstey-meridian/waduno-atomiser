@@ -25,7 +25,7 @@ test("the configured classifier batches and folds answers without retaining prev
     const keys = Object.keys(body.questions);
     batches.push(keys);
     return Response.json({
-      model: "typesafe/jev-1.13",
+      model: "typesafe/jev-1.16",
       answers: Object.fromEntries(
         keys.map((key) => [key, { type: "noul", noul: key === "a101" ? 0.1 : 0.9 }]),
       ),
@@ -79,7 +79,7 @@ test("integrity requests carry explicit targets and task-specific criteria, incl
     const request = new Request(input, init);
     const body = z
       .object({
-        model: z.literal("typesafe/jev-1.13"),
+        model: z.literal("typesafe/jev-1.16"),
         state: z.unknown(),
         questions: z.record(z.string(), Question),
       })
@@ -183,7 +183,7 @@ test("framing batches indexed questions in order and handles empty input", async
       assert.equal(question.instructions.claim, `Claim ${Number(key.match(/^a(\d+)_/u)?.[1])}.`);
     }
     return Response.json({
-      model: "typesafe/jev-1.13",
+      model: "typesafe/jev-1.16",
       usage: { input_tokens: 10, output_tokens: 1 },
       answers: Object.fromEntries(
         keys.map((key) => [
@@ -260,7 +260,7 @@ test("framing rejects missing, extra and malformed indexed answers", async () =>
         answers.a0_world_layer = { type: "choice", choice: "unknown" };
       }
       return Response.json({
-        model: "typesafe/jev-1.13",
+        model: "typesafe/jev-1.16",
         usage: { input_tokens: 1, output_tokens: 1 },
         answers,
       });
@@ -299,7 +299,7 @@ test("integrity rejects missing, mistyped and out-of-range provider answers with
     const transport: typeof fetch = async () => {
       calls++;
       return Response.json({
-        model: "typesafe/jev-1.13",
+        model: "typesafe/jev-1.16",
         usage: { input_tokens: 1, output_tokens: 1 },
         answers: answer === undefined ? {} : { a0: answer },
       });
@@ -338,7 +338,7 @@ test("integrity carries lead-in and section context while standalone remains iso
     );
     calls++;
     return Response.json({
-      model: "typesafe/jev-1.13",
+      model: "typesafe/jev-1.16",
       usage: { input_tokens: 1, output_tokens: 1 },
       answers: Object.fromEntries(
         Object.keys(body.questions).map((key) => [key, { type: "noul", noul: 1 }]),
@@ -361,7 +361,7 @@ test("the classifier accepts only bounded source context and applies the domain 
         .object({ questions: z.record(z.string(), z.unknown()) })
         .parse(await new Request(input, init).json());
       return Response.json({
-        model: "typesafe/jev-1.13",
+        model: "typesafe/jev-1.16",
         usage: { input_tokens: 1, output_tokens: 1 },
         answers: Object.fromEntries(
           Object.keys(questions).map((key) => [key, { type: "noul", noul: probability }]),
